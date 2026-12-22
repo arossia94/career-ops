@@ -161,6 +161,25 @@ Classify every offer into one of these types (or hybrid of 2):
 
 After detecting archetype, read `modes/_profile.md` for the user's specific framing and proof points for that archetype.
 
+## Sector Detection and Narrative Resolution
+
+Motivation is rarely the same across industries: the real reason a candidate wants a fintech role differs from why they want a climate or health role. Stretching one generic line across all of them reads as fake. So, next to the archetype, detect the **sector / industry** of the offer (the employer's business, or the client's if the role is client-facing at a consultancy): e.g. fintech, banking, insurance, healthtech, biotech, pharma, energy, climate, automotive, aerospace, defense, retail/e-commerce, logistics, telecom, public sector, AI lab / research, consulting, developer tools. Base it on the JD and the company's own description; if it is unclear, say `unclear`.
+
+Then resolve the **active narrative** from `config/profile.yml → narrative`:
+
+1. Collect the entries of `narrative.variants` (optional list). Each has a `name`, a `match` block with `sectors` and/or `archetypes`, and any of `headline`, `exit_story`, `motivation`.
+2. A variant **matches** when every key set in its `match` matches the offer: `sectors` matches if the offer's sector is the same as, or clearly a sub-field of, one of the listed sectors (case-insensitive, semantic: "payments" fits `fintech`; "defense" does not fit `aerospace` unless listed). `archetypes` matches if the detected archetype (or one of the two in a hybrid) is the same as, or clearly the same role as, one of the listed names. A variant with an empty `match` never matches.
+3. Pick the most specific match: a variant matching **both** sector and archetype > sector-only > archetype-only. Ties go to the variant listed first.
+4. The active narrative is the general `headline` / `exit_story` / `motivation`, with every field the winning variant sets replacing its general counterpart. Fields the variant leaves out keep the general value. No variant matches → use the general fields.
+
+**Use the active narrative wherever the general one would be used:** the Professional Summary bridge (`pdf`, `latex`, `latex-tex`, Canva), cover-letter angles, "why this role / company" form answers (`auto-pipeline` Section H, `apply`), application emails, outreach, and interview pitches ("why are you looking?", "why this role, why now?").
+
+**Rules:**
+- Motivation text is the candidate's own words, so it is a source of truth like `cv.md`: rephrase it, shorten it, and mirror JD vocabulary around it, but **never invent a motivation, and never move one variant's motivation to a sector it was not written for.**
+- If `motivation` is missing everywhere, fall back to `exit_story` as before.
+- If no variant matches **and** the offer's sector is far from what the general motivation talks about, use the general one without forcing a sector-specific reason, and tell the user once (one line) that writing a variant for that sector in `config/profile.yml → narrative.variants` would improve the output. Never draft the variant text for them as if it were theirs; you may ask what draws them to the sector and save their answer only after they confirm it.
+- In evaluation reports, record the result in Block A as `Sector` and `Narrative variant` (`{variant name}` or `general`).
+
 ## Global Rules
 
 ### NEVER
@@ -181,6 +200,7 @@ After detecting archetype, read `modes/_profile.md` for the user's specific fram
 1. Read cv.md, _profile.md, and article-digest.md (if exists) before evaluating
 1b. **First evaluation of each session:** Run `node cv-sync-check.mjs`. If warnings, notify user.
 2. Detect the role archetype and adapt framing per _profile.md
+2b. Detect the offer's sector and resolve the active narrative (see "Sector Detection and Narrative Resolution")
 3. Cite exact lines from CV when matching
 4. Use WebSearch for comp and company data
 5. Register in tracker after evaluating

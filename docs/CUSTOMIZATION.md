@@ -7,7 +7,29 @@ This is the single source of truth for your identity. All modes read from here.
 Key sections:
 - **candidate**: Name, email, phone, location, LinkedIn, portfolio
 - **target_roles**: Your North Star roles and archetypes
-- **narrative**: Your headline, exit story, superpowers, proof points
+- **narrative**: Your headline, exit story, motivation, superpowers, proof points, and optional `variants`
+
+### Sector / archetype narrative variants
+
+One motivation line rarely fits every industry. Write a general `narrative.motivation`, then add variants for the sectors or archetypes you apply to:
+
+```yaml
+narrative:
+  headline: "ML Engineer turned AI product builder"
+  motivation: "I want to own ML systems end to end and see their impact in real usage."
+  variants:
+    - name: "Fintech"
+      match:
+        sectors: ["fintech", "banking", "payments"]
+      motivation: "I want to build the models that are right when real money is on the line."
+    - name: "Health"
+      match:
+        sectors: ["healthtech", "biotech"]
+      headline: "ML Engineer building AI for clinical teams"
+      motivation: "I want my work to shorten the path from data to a better treatment."
+```
+
+For each offer the system detects the sector (next to the archetype) and picks the most specific matching variant: sector + archetype > sector only > archetype only > general. A variant's fields replace the general ones; anything it leaves out falls back to the general value. The chosen variant is recorded in the report's Block A and drives the CV summary, cover letter, "why this role" answers, emails and interview pitches. Variant text is treated like your CV: rephrased, never invented. Full rules: `modes/_shared.md` → "Sector Detection and Narrative Resolution".
 - **compensation**: Target range, minimum, currency
 - **location**: Country, timezone, visa status, on-site availability
 

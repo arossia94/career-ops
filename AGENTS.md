@@ -189,13 +189,14 @@ After the basics, proactively ask for more context:
 > "The basics are ready. But the system works much better when it knows you well. Can you tell me more about:
 > - What makes you unique? What's your 'superpower' that other candidates don't have?
 > - What kind of work excites you? What drains you?
+> - Why do you want this kind of work — and does that reason change by industry? (e.g. what draws you to fintech vs. health vs. energy roles)
 > - Any deal-breakers? (e.g., no on-site, no startups under 20 people, no Java shops)
 > - Your best professional achievement — the one you'd lead with in an interview
 > - Any projects, articles, or case studies you've published?
 >
 > The more context you give me, the better I filter. Think of it as onboarding a recruiter — the first week I need to learn about you, then I become invaluable."
 
-Store insights in `config/profile.yml` (narrative), `modes/_profile.md`, or `article-digest.md` (proof points) — never in `modes/_shared.md`.
+Store insights in `config/profile.yml` (narrative), `modes/_profile.md`, or `article-digest.md` (proof points) — never in `modes/_shared.md`. Motivation goes in `narrative.motivation`, and sector/archetype-specific reasons in `narrative.variants` (in the user's words; never draft them).
 
 **After every evaluation, learn.** "This score is too high" or "you missed my experience in X" → update `modes/_profile.md`, `config/profile.yml`, or `article-digest.md`. The system gets smarter with every interaction without putting personalization into system-layer files.
 

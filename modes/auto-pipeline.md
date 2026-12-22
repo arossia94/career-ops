@@ -57,7 +57,7 @@ Si el score final es >= 70.0, generar borrador de respuestas para el formulario 
 - **El hook es la prueba, no la afirmación**: En vez de "I'm great at X", decir "I built X that does Y"
 
 **Framework por pregunta:**
-- **Why this role?** → "Your [specific thing] maps directly to [specific thing I built]."
+- **Why this role?** → "Your [specific thing] maps directly to [specific thing I built]." Anclar el "por qué" en la motivación de la narrativa activa (variante de `narrative.variants` para el sector/arquetipo de la oferta, ver `_shared.md`); nunca inventar una motivación ni usar la de otro sector.
 - **Why this company?** → Mencionar algo concreto sobre la empresa. "I've been using [product] for [time/purpose]."
 - **Relevant experience?** → Un proof point cuantificado. "Built [X] that [metric]. Sold the company in 2025."
 - **Good fit?** → "I sit at the intersection of [A] and [B], which is exactly where this role lives."
