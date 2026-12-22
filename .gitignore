@@ -26,6 +26,7 @@ batch/**/*.tsv
 !batch/tracker-additions/.gitkeep
 jds/*
 !jds/.gitkeep
+data/active-interviews.md
 
 # Writing samples (user's personal files — never committed)
 writing-samples/*
@@ -42,8 +43,13 @@ modes/_brief.md
 .update-dismissed
 .update-lock
 
-# User's personal interview prep files
-interview-prep/*.md
+# User's personal interview prep files (notes, scratch code, notebooks).
+# Only the shipped *.example templates are tracked.
+interview-prep/*
+!interview-prep/*.example
+
+# Loose PDFs in the repo root (personal exports; generated CVs go to output/)
+/*.pdf
 
 # Secrets (never commit — use .env.example as template)
 .env
