@@ -154,11 +154,15 @@ carries a `FORK ADDITION` comment marking the block.
 
 Related pieces, also fork-only:
 - `interview-prep/question-bank.example` and `story-bank.example` — templates the
-  modes copy on first run. `.gitignore` ignores `interview-prep/*.md` (not `*`)
-  specifically so these `.example` files stay trackable.
+  modes copy on first run. `.gitignore` ignores `interview-prep/*` and re-includes
+  `!interview-prep/*.example`, so only these templates are tracked. Step 8 copies
+  the question bank and uses it in the same run (it no longer skips the first run).
 - Story-bank bootstrap lines ("if it does not exist, copy the `.example`") in
   `modes/interview-prep.md` Step 5, `modes/oferta.md` and `modes/de/angebot.md`.
 - `interview-prep/question-bank.md` in `update-system.mjs` → `USER_PATHS`.
+- `templates/active-interviews.example.md` plus one `FORK ADDITION` entry in
+  `doctor.mjs` → `onboardingState()` that seeds `data/active-interviews.md` (read by
+  `process-quality.mjs`) when it is missing. Re-apply after syncing `doctor.mjs`.
 
 ### 3.5 `templates/cv-template.html`
 
