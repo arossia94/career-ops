@@ -10,6 +10,7 @@ System-layer template files used by career-ops scripts and modes. These files ar
 | `cv-template.tex` | `generate-latex.mjs` | LaTeX/Overleaf template for ATS-optimized CV PDFs |
 | `portals.example.yml` | Onboarding | Example portal scanner configuration (copy to `portals.yml` to activate) |
 | `states.yml` | `verify-pipeline.mjs`, `normalize-statuses.mjs`, `merge-tracker.mjs` | Canonical application states and their aliases |
+| `active-interviews.example.md` | `doctor.mjs` → `process-quality.mjs` | Header for `data/active-interviews.md`, copied by `doctor.mjs` when the file is missing |
 
 ### cv-template.html
 

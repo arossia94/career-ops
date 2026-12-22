@@ -42,8 +42,13 @@ modes/_brief.md
 .update-dismissed
 .update-lock
 
-# User's personal interview prep files
-interview-prep/*.md
+# User's personal interview prep files (notes, scratch code, notebooks).
+# Only the shipped *.example templates are tracked.
+interview-prep/*
+!interview-prep/*.example
+
+# Loose PDFs in the repo root (personal exports; generated CVs go to output/)
+/*.pdf
 
 # Secrets (never commit — use .env.example as template)
 .env

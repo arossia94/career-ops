@@ -473,12 +473,18 @@ function onboardingState(root) {
     { target: 'modes/_profile.md', template: 'modes/_profile.template.md' },
     { target: 'modes/_custom.md', template: 'modes/_custom.template.md' },
     { target: 'modes/_brief.md', template: 'modes/_brief.template.md' },
+    // FORK ADDITION (not upstream): process-quality.mjs reads this table;
+    // nothing else creates it, so seed the header on first run. Skipped when a
+    // legacy root-level copy exists, which process-quality.mjs falls back to.
+    { target: 'data/active-interviews.md', template: 'templates/active-interviews.example.md', unless: 'active-interviews.md' },
   ];
-  for (const { target, template } of templates) {
+  for (const { target, template, unless } of templates) {
     const targetPath = join(root, ...target.split('/'));
     const templatePath = join(root, ...template.split('/'));
+    if (unless && existsSync(join(root, ...unless.split('/')))) continue;
     if (!existsSync(targetPath) && existsSync(templatePath)) {
       try {
+        mkdirSync(dirname(targetPath), { recursive: true });
         copyFileSync(templatePath, targetPath);
         autoCopied.push(target);
       } catch {
