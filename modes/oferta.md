@@ -9,11 +9,15 @@ Clasificar la oferta en uno de los 6 arquetipos (ver `_shared.md`). Si es híbri
 - Cómo reescribir el summary en bloque E
 - Qué historias STAR preparar en bloque F
 
+Detectar también el **sector / industria** de la oferta y resolver la **narrativa activa** (variante de `narrative.variants` en `config/profile.yml`, o la general) según `_shared.md` → "Sector Detection and Narrative Resolution". La motivación de esa narrativa es la que se usa en el summary del bloque E, en las respuestas "Why this role?" y en los pitches del bloque F.
+
 ## Bloque A — Resumen del Rol
 
 Tabla con:
 - Arquetipo detectado
 - Domain (platform/agentic/LLMOps/ML/enterprise)
+- Sector (industria del empleador, p. ej. fintech, healthtech, energy; `unclear` si no se puede saber)
+- Narrative variant (nombre de la variante elegida, o `general`)
 - Function (build/consult/manage/deploy)
 - Seniority
 - Remote (full/hybrid/onsite)
@@ -61,6 +65,8 @@ Tabla con datos y fuentes citadas. Si no hay datos, decirlo en vez de inventar.
 | ... | ... | ... | ... | ... |
 
 Top 5 cambios al CV + Top 5 cambios a LinkedIn para maximizar match.
+
+El cambio propuesto al Summary usa la narrativa activa (headline + motivación de la variante resuelta en el Paso 0). Si no hay variante para el sector y la motivación general no encaja, decirlo en una línea y sugerir al candidato que escriba una variante; nunca redactarla por él.
 
 ## Bloque F — Plan de Entrevistas
 
