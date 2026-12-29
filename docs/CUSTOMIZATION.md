@@ -8,6 +8,8 @@ Key sections:
 - **candidate**: Name, email, phone, location, LinkedIn, portfolio
 - **target_roles**: Your North Star roles and archetypes
 - **narrative**: Your headline, exit story, motivation, superpowers, proof points, and optional `variants`
+- **compensation**: Target range, minimum, currency
+- **location**: Country, timezone, visa status, on-site availability
 
 ### Sector / archetype narrative variants
 
@@ -30,8 +32,6 @@ narrative:
 ```
 
 For each offer the system detects the sector (next to the archetype) and picks the most specific matching variant: sector + archetype > sector only > archetype only > general. A variant's fields replace the general ones; anything it leaves out falls back to the general value. The chosen variant is recorded in the report's Block A and drives the CV summary, cover letter, "why this role" answers, emails and interview pitches. Variant text is treated like your CV: rephrased, never invented. Full rules: `modes/_shared.md` → "Sector Detection and Narrative Resolution".
-- **compensation**: Target range, minimum, currency
-- **location**: Country, timezone, visa status, on-site availability
 
 ## Target Roles (modes/_profile.md)
 

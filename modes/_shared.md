@@ -172,7 +172,7 @@ Then resolve the **active narrative** from `config/profile.yml → narrative`:
 3. Pick the most specific match: a variant matching **both** sector and archetype > sector-only > archetype-only. Ties go to the variant listed first.
 4. The active narrative is the general `headline` / `exit_story` / `motivation`, with every field the winning variant sets replacing its general counterpart. Fields the variant leaves out keep the general value. No variant matches → use the general fields.
 
-**Use the active narrative wherever the general one would be used:** the Professional Summary bridge (`pdf`, `latex`, `latex-tex`, Canva), cover-letter angles, "why this role / company" form answers (`auto-pipeline` Section H, `apply`), application emails, outreach, and interview pitches ("why are you looking?", "why this role, why now?").
+**Use the active narrative wherever the general one would be used:** the Professional Summary bridge (`pdf`, `latex`, Canva), cover-letter angles, "why this role / company" form answers (`auto-pipeline` Section H, `apply`), application emails, and interview pitches ("why are you looking?", "why this role, why now?").
 
 **Rules:**
 - Motivation text is the candidate's own words, so it is a source of truth like `cv.md`: rephrase it, shorten it, and mirror JD vocabulary around it, but **never invent a motivation, and never move one variant's motivation to a sector it was not written for.**
