@@ -41,10 +41,6 @@
       - any-glob-to-any-file:
           - "README.*.md"
           - modes/de/**
-          - modes/fr/**
-          - modes/hi/**
-          - modes/ja/**
-          - modes/ru/**
           - modes/it/**
           - modes/es/**
 
