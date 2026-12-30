@@ -189,7 +189,7 @@ Subject: {subject}
 1. Greeting
 2. Role intent and attachment sentence
 3. 2-3 fit points in one short paragraph or compact bullets
-4. Why this role is relevant, using JD language
+4. Why this role is relevant, using JD language and the active narrative's motivation for the offer's sector (see `modes/_shared.md` → "Sector Detection and Narrative Resolution")
 5. Contact block and signature
 
 ### Referral request structure

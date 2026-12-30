@@ -117,7 +117,9 @@ Frame the candidate as a technical builder whose positioning adapts to the role.
 
 #### Block A — Role Summary
 
-Produce a table with: detected archetype, domain, function, seniority, remote/work mode, team size, TL;DR, and any user-profile caps or overrides applied.
+Produce a table with: detected archetype, domain, sector / industry, narrative variant, function, seniority, remote/work mode, team size, TL;DR, and any user-profile caps or overrides applied.
+
+Resolve the narrative variant from `config/profile.yml → narrative.variants` following `modes/_shared.md` → "Sector Detection and Narrative Resolution" (most specific match of sector + archetype wins; no match → `general`). Use that active narrative's headline and motivation in Block E, in the PDF summary, and in any "why this role" draft. Never invent a motivation or reuse one written for another sector.
 
 #### Block B — CV Match
 
@@ -419,7 +421,7 @@ If score is greater than or equal to the threshold:
 3. Use `language.output` for CV prose.
 4. Choose paper format: US/Canada -> `letter`; otherwise `a4`.
 5. Adapt framing to the detected archetype.
-6. Rewrite the Professional Summary with real evidence and relevant keywords.
+6. Rewrite the Professional Summary with real evidence and relevant keywords, bridging with the active narrative (headline + motivation of the variant resolved in Block A).
 7. Select the most relevant projects and proof points.
 8. Reorder experience bullets by relevance.
 9. Build a 6-8 item competency grid.

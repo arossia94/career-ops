@@ -52,6 +52,14 @@ Use the candidate's exit story from `config/profile.yml` to frame ALL content:
 - **In STAR stories:** Reference proof points from article-digest.md
 - **In Draft Answers:** The transition narrative appears in the first response
 
+**Sector-specific motivation:** your real reason for wanting a fintech role is
+probably not the same as for a health or energy role. Write a general
+`narrative.motivation` in `config/profile.yml`, then add `narrative.variants`
+for the sectors / archetypes you target (see `config/profile.example.yml`).
+Each variant can override `headline`, `exit_story` and `motivation`; the system
+picks the most specific match per offer (sector + archetype > sector >
+archetype > general) and never invents a motivation you did not write.
+
 ## Your Cross-cutting Advantage
 
 <!-- What's your "signature move"? What do you do that others can't? -->

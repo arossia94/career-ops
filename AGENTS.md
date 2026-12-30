@@ -189,13 +189,14 @@ After the basics, proactively ask for more context:
 > "The basics are ready. But the system works much better when it knows you well. Can you tell me more about:
 > - What makes you unique? What's your 'superpower' that other candidates don't have?
 > - What kind of work excites you? What drains you?
+> - Why do you want this kind of work — and does that reason change by industry? (e.g. what draws you to fintech vs. health vs. energy roles)
 > - Any deal-breakers? (e.g., no on-site, no startups under 20 people, no Java shops)
 > - Your best professional achievement — the one you'd lead with in an interview
 > - Any projects, articles, or case studies you've published?
 >
 > The more context you give me, the better I filter. Think of it as onboarding a recruiter — the first week I need to learn about you, then I become invaluable."
 
-Store insights in `config/profile.yml` (narrative), `modes/_profile.md`, or `article-digest.md` (proof points) — never in `modes/_shared.md`.
+Store insights in `config/profile.yml` (narrative), `modes/_profile.md`, or `article-digest.md` (proof points) — never in `modes/_shared.md`. Motivation goes in `narrative.motivation`, and sector/archetype-specific reasons in `narrative.variants` (in the user's words; never draft them).
 
 **After every evaluation, learn.** "This score is too high" or "you missed my experience in X" → update `modes/_profile.md`, `config/profile.yml`, or `article-digest.md`. The system gets smarter with every interaction without putting personalization into system-layer files.
 
@@ -233,11 +234,8 @@ Default modes are in `modes/` (English). Market-specific mode sets (each include
 | Market | Dir | Evaluation / Apply | Local vocabulary (examples) |
 |--------|-----|--------------------|------------------------------|
 | German (DACH) | `modes/de/` | `angebot` / `bewerben` | 13. Monatsgehalt, Probezeit, Kündigungsfrist, AGG, Tarifvertrag |
-| French (FR/BE/CH/LU) | `modes/fr/` | `offre` / `postuler` | CDI/CDD, SYNTEC, RTT, 13e mois, titres-restaurant, CSE |
-| Arabic (Middle East) | `modes/ar/` | `fursah` / `takdeem` | مكافأة نهاية الخدمة, التأمينات الاجتماعية, فترة التجربة |
-| Japanese (Japan) | `modes/ja/` | `kyujin` / `oubo` | 正社員, 賞与, みなし残業, 年俸制, 36協定 |
-| Turkish (Turkey) | `modes/tr/` | `is-ilani` / `basvuru` | SGK, kıdem tazminatı, brüt/net maaş, BES |
-| Hindi (India) | `modes/hi/` | `naukri` / `aavedan` | CTC vs. in-hand, PF/EPF, Notice period/buyout, ESOPs |
+| Spanish (Spain/LATAM) | `modes/es/` | `oferta` / `aplicar` | Convenio colectivo, pagas extra, IRPF, período de prueba, preaviso |
+| Italian (Italy) | `modes/it/` | `annuncio` / `candidarsi` | CCNL, TFR, tredicesima, periodo di prova, buoni pasto |
 
 ### Output Language vs Market Modes
 
@@ -254,7 +252,7 @@ Two separate axes:
 - `language.output` controls **human-facing output**: reports, tracker notes, PDFs, cover letters, outreach, interview prep, form answers, any user-visible prose. Default: `en` when absent.
 - `language.modes_dir` controls **market vocabulary and local evaluation rules** (e.g. `modes/de` supplies DACH concepts like 13. Monatsgehalt).
 
-**Composition rule:** `language.output` is authoritative for prose; `modes_dir` only supplies market context. English output with DACH vocabulary, French output with Japan-market vocabulary — any combination is valid.
+**Composition rule:** `language.output` is authoritative for prose; `modes_dir` only supplies market context. English output with DACH vocabulary, Spanish output with Italian-market vocabulary — any combination is valid.
 
 **Agent rule:** After loading the mode instructions and user profile, inject this directive into every mode and subagent prompt:
 

@@ -165,7 +165,10 @@ All four answers are required. Do not draft any letter content until all are rec
 Before I write the letter, I need four things:
 
 **A. Why this role / company?**
+Your motivation for {sector} roles, from your profile ({variant name} | general):
+  "{active narrative motivation, verbatim}"
 Here are angles I spotted — pick 1-2 or write your own:
+  0. Use the motivation above as the core angle
   1. {Scale signal from JD}
   2. {Tech ambition signal from JD}
   3. {Domain/mission signal from JD opening}
@@ -189,6 +192,8 @@ In 1-2 sentences: what's your opening move if you join on day one?
 ```
 
 Wait for all four answers before proceeding to Step 7.
+
+For Angle A, resolve the active narrative first (`modes/_shared.md` → "Sector Detection and Narrative Resolution"; reuse the variant from the report's Block A when there is one). If `config/profile.yml` has no `motivation` at all, drop the motivation lines and option 0 from the prompt. If no variant matches and the general motivation does not fit the sector, show the general one anyway and add one line suggesting the candidate write a variant for this sector; never draft one for them.
 
 ---
 

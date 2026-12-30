@@ -29,10 +29,10 @@ Run `npm run jd:similarity -- {bundle-root}/jd/current.md {bundle-root}/jd/previ
 6. Detect company location → paper format:
    - US/Canada → `letter`
    - Rest of the world → `a4`
-7. Detect role archetype → adapt framing
+7. Detect role archetype and sector → adapt framing, and resolve the active narrative (`modes/_shared.md` → "Sector Detection and Narrative Resolution"; reuse the variant recorded in the report's Block A when there is one)
 8. Before tailoring, optionally compare the new JD with the latest tailored CV or JD. Resolve the application/report first with `node find.mjs {report-or-tracker-number}`. Use the resolved report/JD snapshot as `{new-jd.txt}` and the referenced prior CV or prior JD as `{previous-jd-or-cv.txt}`; if either source cannot be located, do not silently reuse a CV. Run `npm run jd:similarity -- {new-jd.txt} {previous-jd-or-cv.txt}` and display the `decision` and `score`. Reuse is allowed only when the recommendation is `reuse` or the user explicitly overrides it; `reuse-with-edits` still requires the listed edits, and `regenerate` requires the normal tailoring flow.
 9. Build an internal recruiter-side risk map from the JD using `modes/heuristics/recruiter-side.md`: likely doubts, matching evidence, and which document section should address each doubt
-10. Rewrite Professional Summary by injecting JD keywords + exit narrative bridge ("Built and sold a business. Now applying systems thinking to [JD domain].")
+10. Rewrite Professional Summary by injecting JD keywords + a bridge built from the active narrative's headline and motivation ("Built and sold a business. Now applying systems thinking to [JD domain]."). The motivation comes from the matching `narrative.variants` entry when there is one — never stretch another sector's motivation, never invent one
 11. Select top 3-4 most relevant projects for the job. If `cv.md` carries an Awards / Honors section, populate `awards[]` with the entries that support this role — for an early-career candidate a contest medal or dean's list often outranks a thin project. Omit the key when there is nothing to list and the section disappears entirely; never invent an award to fill it
 12. Reorder experience bullets by JD relevance and by the risk map: strongest matching evidence first
 13. Build competency grid from JD requirements (6-8 keyword phrases), prioritizing `existing` and `supportedByResume` skills from Step 4 — never a `gap` skill
@@ -261,7 +261,7 @@ c. If mapping fails, show the user what was found and ask for guidance
 #### Step 3 — Generate tailored content
 
 Same content generation as the HTML flow (Steps 1-11 above):
-- Rewrite Professional Summary with JD keywords + exit narrative
+- Rewrite Professional Summary with JD keywords + the active narrative (sector/archetype variant from `config/profile.yml`, see `modes/_shared.md`)
 - Reorder experience bullets by JD relevance
 - Select top competencies from JD requirements
 - Inject keywords naturally (NEVER invent)
